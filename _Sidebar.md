@@ -8,12 +8,13 @@
 - [Domain Model](domain-model)
 - [Example Workspace: Acme Shop](example-workspace)
 - [The Graph Model](graph-model)
-- [MCP Modes, Contexts and Skills](mcp-modes)
+- [Modes, Contexts and Skills](modes)
 - [Product Vision](product-vision)
 - [Python Parsing](python-parsing)
 - [Roadmap](roadmap)
 - [Storage Model](storage-model)
 - [Usage Guide](usage-guide)
+- [The UTCP Manual](utcp-manual)
 
 **Decisions (ADRs)**
 
@@ -38,6 +39,7 @@
 - [Producers and consumers in code are matched to declared topics and queues](ADR-0019-messages-are-matched-to-declared-topics)
 - [Command-line commands are nodes, and a service is linked to the command it runs](ADR-0020-commands-are-nodes-and-services-invoke-them)
 - [Dockerfiles are read for the command line a service runs](ADR-0021-dockerfiles-are-read-for-the-command-a-service-runs)
+- [AI tools reach the graph through UTCP, not an MCP server](ADR-0022-ai-tools-reach-the-graph-through-utcp)
 
 **Implementation plan**
 
@@ -47,5 +49,5 @@
 - [Step 5: Python Parsing Implementation Plan](Plan-step-5-python-parsing)
 - [Step 6: Queries Implementation Plan](Plan-step-6-queries)
 - [Step 7: Command Line Implementation Plan](Plan-step-7-command-line)
-- [Step 8: MCP Server Implementation Plan](Plan-step-8-mcp-server)
+- [Step 8: UTCP Manual Implementation Plan](Plan-step-8-utcp-manual)
 
