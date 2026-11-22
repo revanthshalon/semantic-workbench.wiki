@@ -1,0 +1,48 @@
+[Home](Home)
+
+**Design and reference**
+
+- [Glossary](GLOSSARY)
+- [Capability Map](capability-map)
+- [Configuration Guide](configuration-guide)
+- [Domain Model](domain-model)
+- [Example Workspace: Acme Shop](example-workspace)
+- [The Graph Model](graph-model)
+- [MCP Modes, Contexts and Skills](mcp-modes)
+- [Product Vision](product-vision)
+- [Python Parsing](python-parsing)
+- [Roadmap](roadmap)
+- [Storage Model](storage-model)
+- [Usage Guide](usage-guide)
+
+**Decisions (ADRs)**
+
+- [One graph for the whole workspace, rooted at one workspace node](ADR-0001-one-graph-rooted-at-the-workspace)
+- [A node id is computed: BLAKE3, 64 bits, 16 hex characters](ADR-0002-node-ids-are-computed-with-blake3)
+- [The graph changes only when `workbench index` is run](ADR-0003-the-graph-changes-only-on-index)
+- [What the tool cannot read is declared by hand, not guessed](ADR-0004-runtime-links-are-declared-by-hand)
+- [The graph stores where source code is, not the code](ADR-0005-source-is-read-from-files-not-stored)
+- [SQLite holds one table of nodes and one of edges, with typed columns](ADR-0006-one-nodes-table-one-edges-table-typed-columns)
+- [A walk is done in the core, never inside the store](ADR-0007-walks-run-above-the-store-port)
+- [The store has no migrations; a new format means a rebuild](ADR-0008-no-migrations-the-store-is-rebuilt)
+- [Flat query commands, one MCP tool for each, and `explore` first](ADR-0009-flat-commands-one-mcp-tool-each)
+- [A warning is a structured record, not a line of text](ADR-0010-warnings-are-structured-records)
+- [The MCP server has modes, and the operational mode reaches a deployment only through SSH, read-only](ADR-0011-mcp-modes-and-read-only-operations-over-ssh)
+- [A node kind carries its own data, and code nodes hold no language](ADR-0012-node-kinds-carry-their-own-data)
+- [An index reads every file, then analyses the graph from each root](ADR-0013-read-every-file-then-analyse-from-each-root)
+- [Types are inferred only when all the evidence agrees; text is carried to each caller](ADR-0014-types-are-carried-only-when-every-caller-agrees)
+- [A binary's framework is decided before parsing; a framework's rules read every file that imports it](ADR-0015-a-binarys-framework-is-decided-before-parsing)
+- [What a web framework does with code is held by three edge kinds of their own, and a route's full path by a record of its own](ADR-0016-framework-relationships-are-edges-of-their-own)
+- [Provenance stays coarse, and every resolved edge records the rule that resolved it](ADR-0017-every-resolved-edge-records-its-rule)
+- [HTTP calls in code are matched to routes; runtime links stay declared](ADR-0018-http-calls-are-matched-to-routes-links-stay-declared)
+
+**Implementation plan**
+
+- [Implementation Plan: Overview](Plan-00-overview)
+- [Step 2: Configuration Implementation Plan](Plan-step-2-configuration)
+- [Step 4: Workspace Indexing Implementation Plan](Plan-step-4-workspace-indexing)
+- [Step 5: Python Parsing Implementation Plan](Plan-step-5-python-parsing)
+- [Step 6: Queries Implementation Plan](Plan-step-6-queries)
+- [Step 7: Command Line Implementation Plan](Plan-step-7-command-line)
+- [Step 8: MCP Server Implementation Plan](Plan-step-8-mcp-server)
+
