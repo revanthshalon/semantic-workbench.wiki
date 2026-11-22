@@ -35,6 +35,9 @@
 - [What a web framework does with code is held by three edge kinds of their own, and a route's full path by a record of its own](ADR-0016-framework-relationships-are-edges-of-their-own)
 - [Provenance stays coarse, and every resolved edge records the rule that resolved it](ADR-0017-every-resolved-edge-records-its-rule)
 - [HTTP calls in code are matched to routes; runtime links stay declared](ADR-0018-http-calls-are-matched-to-routes-links-stay-declared)
+- [Producers and consumers in code are matched to declared topics and queues](ADR-0019-messages-are-matched-to-declared-topics)
+- [Command-line commands are nodes, and a service is linked to the command it runs](ADR-0020-commands-are-nodes-and-services-invoke-them)
+- [Dockerfiles are read for the command line a service runs](ADR-0021-dockerfiles-are-read-for-the-command-a-service-runs)
 
 **Implementation plan**
 
