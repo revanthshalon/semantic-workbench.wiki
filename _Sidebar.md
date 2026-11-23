@@ -47,6 +47,7 @@
 **Implementation plan**
 
 - [Implementation Plan: Overview](Plan-00-overview)
+- [Step 1: Domain Types Implementation Plan](Plan-step-1-domain-types)
 - [Step 2: Configuration Implementation Plan](Plan-step-2-configuration)
 - [Step 4: Workspace Indexing Implementation Plan](Plan-step-4-workspace-indexing)
 - [Step 5: Python Parsing Implementation Plan](Plan-step-5-python-parsing)
