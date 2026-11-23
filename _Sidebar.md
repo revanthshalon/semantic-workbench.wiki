@@ -4,6 +4,7 @@
 
 - [Glossary](GLOSSARY)
 - [Capability Map](capability-map)
+- [Competitive Analysis](competitive-analysis)
 - [Configuration Guide](configuration-guide)
 - [Domain Model](domain-model)
 - [Example Workspace: Acme Shop](example-workspace)
