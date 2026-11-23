@@ -40,6 +40,8 @@
 - [Command-line commands are nodes, and a service is linked to the command it runs](ADR-0020-commands-are-nodes-and-services-invoke-them)
 - [Dockerfiles are read for the command line a service runs](ADR-0021-dockerfiles-are-read-for-the-command-a-service-runs)
 - [AI tools reach the graph through UTCP, not an MCP server](ADR-0022-ai-tools-reach-the-graph-through-utcp)
+- [Skills reach AI tools through links in the workspace root](ADR-0023-skills-reach-ai-tools-through-links-in-the-workspace-root)
+- [Claude Code and GitHub Copilot reach the graph through the command line, guided by the `workbench` skill](ADR-0024-claude-code-and-copilot-use-the-command-line-guided-by-a-skill)
 
 **Implementation plan**
 
