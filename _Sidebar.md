@@ -17,6 +17,13 @@
 - [Usage Guide](usage-guide)
 - [The UTCP Manual](utcp-manual)
 
+**Module specs**
+
+- [Spec: Graph model: R1](Spec-graph-model)
+- [Spec: Ground rules: R1](Spec-ground-rules)
+- [Spec template](Spec-TEMPLATE)
+- [Spec map](Spec-capability-map)
+
 **Decisions (ADRs)**
 
 - [One graph for the whole workspace, rooted at one workspace node](ADR-0001-one-graph-rooted-at-the-workspace)
