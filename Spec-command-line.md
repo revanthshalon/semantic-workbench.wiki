@@ -1,0 +1,69 @@
+# Module: Command line: R1
+
+Status: draft
+Module id: `command-line`
+Capabilities: `U1` to `U8`, `U11` (`U9` and `U10` are deferred to Later)
+Depends on: `queries`, `configuration`, `skills`
+Consolidates: [usage-guide.md](usage-guide) (commands, flags, sample output, exit codes, troubleshooting), [capability map §U](capability-map#u-command-line), the install section of the usage guide, [ADR 0009](ADR-0009-flat-commands-one-mcp-tool-each) (flat commands, `query` is the name search), and the parts of [modes.md](modes) that name `init --enable-shared-skills`, `skills link` and `manual --mode`
+
+## Objective
+
+This module is the `workbench` binary as a person or an AI tool meets it. It turns a command line into a typed command, finds the workspace, opens the store the way the command needs, calls one use case, and prints the result as text for people or as JSON for programs. It decides nothing about the graph: every rule about what an answer holds belongs to `queries`, `configuration`, `skills` or the indexing modules. It also makes the binary installable with Cargo and Homebrew on macOS and Linux. When it is done, the quick start of the usage guide runs as written on the Acme Shop workspace, every command has a test that runs the binary, and `cargo install --path . --locked` and `brew install` each give a working `workbench`.
+
+## Features
+
+| Feature | Covers | Rules | Depends on |
+|---|---|---|---|
+| [command-tree](Spec-command-line-command-tree) | `Cli`, `Command`, `Outcome`; the synopsis of every command, every flag with its type and default, the global flags, `*` as no filter, `--help` and `--version` | CL1 to CL9 | none |
+| [read-output](Spec-command-line-read-output) | Text of `explore`, `node`, `node --file`, `query`, `callers`, `callees`, `impact`, `impact --tests`, `neighbors`, `files`, `deps`, the freshness footer, and no colour off a terminal | CL10 to CL19, CL44 | none |
+| [manage-output](Spec-command-line-manage-output) | Text of `init`, `skills link`, `check`, `index` and `status` | CL20 to CL27 | none |
+| [json-output](Spec-command-line-json-output) | What `--json` prints: one pretty JSON document of the use case's `Answer` | CL28 to CL31 | command-tree |
+| [wiring](Spec-command-line-wiring) | `run`, `Env`, `Output`, `main`: finding the workspace, loading the configuration, opening the store, calling the use case, mapping each error to an exit code, a closed pipe; the tests that run the binary on the Acme Shop workspace | CL32 to CL39, CL45 to CL47 | command-tree, read-output, manage-output, json-output |
+| [installation](Spec-command-line-installation) | `cargo install`, the release workflow for four targets, the Homebrew formula | CL40 to CL43 | command-tree |
+
+`read-output` and `manage-output` depend on no feature of this module: each renderer is a pure function over result types owned by other modules, tested by building a result by hand. Their dependencies on other modules are listed in each feature.
+
+## Shared decisions
+
+**The ground rules apply.** [Output streams (X2)](Spec-ground-rules-output-streams), [exit codes (X3)](Spec-ground-rules-exit-codes), [read-only queries (X1)](Spec-ground-rules-read-only-queries), [one index at a time (X5)](Spec-ground-rules-one-index-at-a-time) and [supported platforms (X8)](Spec-ground-rules-no-network-supported-platforms) are owned by `ground-rules`. This module keeps them and re-owns none of them. Where a test named in a ground-rules feature runs through this module's binary, this module names it and links it; it does not rename or copy it.
+
+**Three thin layers.** The command tree turns arguments into a `Command` and nothing else. A renderer turns a result into a `String`, as a pure function. `run` builds nothing but the adapters, calls one use case and maps its outcome. A rule about the graph found in this module is in the wrong place.
+
+**Where the code goes** ([GR13](Spec-ground-rules#project-structure)):
+
+| Path | Holds |
+|---|---|
+| `src/adapters/driving/cli/mod.rs` | `Cli`, `Command`, the global flags |
+| `src/adapters/driving/cli/exit.rs` | `Outcome` and its exit code |
+| `src/adapters/driving/cli/render/read.rs` | Text of the read commands |
+| `src/adapters/driving/cli/render/manage.rs` | Text of `init`, `skills link`, `check`, `index`, `status` |
+| `src/adapters/driving/cli/run.rs` | `run`, `Env`, `Output` |
+| `src/main.rs` | The `tokio` runtime, the adapters, writing the two streams, the exit code |
+| `tests/cli.rs` | Tests that run the binary |
+| `.github/workflows/release.yml` | The release workflow |
+
+**Crates.** `clap` with `derive`, `serde_json`, `tokio`; `assert_cmd` and `tempfile` as dev-dependencies. Each is added when first needed, with `cargo deny check` passing ([GR20](Spec-ground-rules#working-rules-gr), [GR14](Spec-ground-rules#rust-code-gr)).
+
+**The command is `workbench query`.** The use case and the UTCP tool for it are named `search` ([ADR 0009](ADR-0009-flat-commands-one-mcp-tool-each)). This module uses `query` for the command and `search` for what it calls.
+
+**Defaults belong to `queries`.** Every numeric option is passed to its use case as `Option<u32>`; the default, the range and the clamping are set in [queries/budgets](Spec-queries-budgets). This module repeats the values in help text only.
+
+**`manual` is parsed here and owned there.** `Command::Manual` is a variant of the tree. What `--mode` accepts, its default, and what the command prints belong to [utcp-manual/modes](Spec-utcp-manual-modes) and [utcp-manual/manual-command](Spec-utcp-manual-manual-command).
+
+**Test levels.** **Unit** tests sit beside the code: `Cli::try_parse_from` for the tree, hand-built results for the renderers. **Binary** tests sit in `tests/cli.rs` and run `workbench` with `assert_cmd` on a copy of `tests/fixtures/acme/` in a `tempfile` folder. **CI** names a workflow job.
+
+## Out of scope (deferred)
+
+| What | Deferred to | Why |
+|---|---|---|
+| U9: summaries and suggested links, each with its own command | Later | Needs an LLM; not designed |
+| U10: shell completions | Later | Not designed |
+| `workbench ops` subcommands of the `operational-support` mode | Release 3 | The mode ships in Release 3 ([modes.md](modes#the-operational-tools)) |
+| Windows builds | not planned | [X8](Spec-ground-rules-no-network-supported-platforms) |
+
+## Open questions
+
+| Question | Blocks |
+|---|---|
+| Where does the Homebrew formula live: a tap in this repository, or Homebrew's own collection? The formula name may differ from `workbench` ([#16](https://github.com/Revanthshalon/semantic-workbench/issues/16)) | [installation](Spec-command-line-installation) |
+| The exact layout of `status` beyond the usage-guide sample: where the branch and commit line of each project goes, and how new files and failed files are shown | [manage-output](Spec-command-line-manage-output) |
