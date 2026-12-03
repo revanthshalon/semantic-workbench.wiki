@@ -29,8 +29,12 @@ A node read from source code, such as a file, a class or a function. It always b
 _Avoid_: Symbol
 
 **Workspace node**:
-A node that comes from the configuration or a compose file rather than source code, such as a project, a binary, a service or a topic.
+Any node of a workspace kind: one that comes from the configuration or a compose file rather than source code, such as a project, a binary, a service, a topic or the `Workspace` node itself ([node-kinds](Spec-graph-model-node-kinds)). Use **containment root** for the one `Workspace` node at the top of the `Contains` tree.
 _Avoid_: Infrastructure node
+
+**Containment root**:
+The one node of kind `Workspace`, whose qualified name is always `workspace`. Every other node hangs below it through `Contains` edges ([graph-model](Spec-graph-model)). Not a **reach root**, and not the **workspace root** folder.
+_Avoid_: Root (alone)
 
 **Edge**:
 A directed relationship of one kind from one node to another.
@@ -101,12 +105,12 @@ _Avoid_: Dependency (that is a local dependency), injectable
 One thing a command-line binary can be told to do, such as `ledger-consumer replay`, with its options and the code that runs it.
 _Avoid_: Subcommand, verb, task
 
-**Root**:
+**Reach root**:
 A place from which code starts to run: a binary's entry file, a module named in a command, or a test file.
 _Avoid_: Entry (that is a binary's file), starting point
 
 **Reach**:
-The code a root may run: everything its calls, imports and references lead to.
+The code a reach root may run: everything its calls, imports and references lead to.
 _Avoid_: Coverage, call graph, reachability
 
 **Local dependency**:
@@ -127,7 +131,7 @@ _Avoid_: Connection, dependency
 
 **Mode**:
 Which tools the UTCP manual offers: developer support, operational support or testing support. The mode is chosen when the manual is printed with `workbench manual --mode`.
-_Avoid_: Profile, role
+_Avoid_: Profile (alone: say **framework profile**), role
 
 **Context**:
 One deployment of the workspace that the operational mode can look into, such as staging or production.
@@ -180,3 +184,103 @@ _Avoid_: Impact set, ripple
 **Provenance**:
 How an edge came to exist: read from source code, read from a dependency manager's files, read from a compose file, declared by hand, or inferred.
 _Avoid_: Source, origin
+
+**Framework profile**:
+The list of framework facts the indexer knows for one framework, such as which decorators make a route and which names make an app. Not a **mode**.
+_Avoid_: Profile (alone)
+
+**Workspace layer**:
+The part of the graph built from the configuration, manifests, compose files and Dockerfiles: projects, binaries, stacks, services, networks and their links. It is rebuilt at every index, before any code is read ([workspace-layer](Spec-storage-workspace-layer)).
+
+**Stage 1**:
+The first part of an index. It reads each file alone into nodes, `Contains` edges, unresolved references, call sites, bindings, returns and a file record ([analysis-pipeline](Spec-code-indexing-analysis-pipeline)).
+
+**Stage 2**:
+The second part of an index. It reads no file: it works over the finished graph in six steps, 2a to 2f, in order: 2a resolves references, 2b carries types and text through calls, 2c works out route paths, 2d matches HTTP calls to routes, 2e records which reach roots may run each node, and 2f matches messages to topics and queues and compose commands to `Command` nodes ([analysis-pipeline](Spec-code-indexing-analysis-pipeline)).
+
+**Stage (of an edge)**:
+Which writer operation wrote an edge: `1`, `2a`, `2b`, `2d`, `2f` or `workspace`. The store records it; an `Edge` value does not hold it ([store-port](Spec-storage-store-port)).
+
+**Call site**:
+One call in a file, recorded in stage 1 with its arguments, so that stage 2 can follow values through it ([flow-facts](Spec-code-indexing-flow-facts)).
+
+**Binding**:
+One assignment of a name in a file, recorded in stage 1 with the shape of the value assigned ([flow-facts](Spec-code-indexing-flow-facts)).
+
+**Route path**:
+A route's full path on one binary: the app's and routers' prefixes and the route's own path joined, with the binaries that serve it and its providers ([route-paths](Spec-code-indexing-route-paths)).
+
+**Unresolved reference**:
+A name stage 1 saw but could not point at a definition. Stage 2a resolves it into an edge, or it stays unresolved ([unresolved-references](Spec-graph-model-unresolved-references)).
+
+**File record**:
+What the store keeps about a file the indexer has read: its content hash, size, modification time, the time of the index that wrote it, language and parse status ([file-records](Spec-graph-model-file-records)).
+
+**Inferred type**:
+The class of a node that stage 2b worked out because all the evidence agrees ([analysis-records](Spec-graph-model-analysis-records)).
+
+**Freshness**:
+Part of every answer: when the graph was indexed, how many recorded files have changed since, and how many files on disk are new ([freshness](Spec-queries-freshness)).
+
+**Budget**:
+The size limit of an answer, such as a `limit`, a node count or a number of files. A default and a range for each ([budgets](Spec-queries-budgets)).
+
+**Truncated**:
+The part of an answer that says what a budget left out, such as `more than 20 callers`. It is `null` when the answer is complete ([query-results](Spec-queries-query-results)).
+
+**Format version**:
+The version of the store's schema, kept in its `meta`. A store of another version is refused, and `workbench index --force` builds it again ([format-version](Spec-storage-format-version)).
+
+**Walk**:
+A query that follows edges from a node, one step at a time, above the store ([walk](Spec-queries-walk)).
+
+**Probe**:
+The read of a binary's entry file that finds out which framework it builds and which app it holds ([framework-probe](Spec-code-indexing-framework-probe)).
+
+**Receiver**:
+The value a method is called on, as `invoice` in `invoice.total()`. The call resolves only when the receiver's class is known ([receiver-resolution](Spec-code-indexing-receiver-resolution)).
+
+**Stub**:
+A `.pyi` file that annotates a module without running. It never wins over the code it describes ([stub-files](Spec-code-indexing-stub-files)).
+
+**Resolution** (`resolved_by`):
+How an edge was found: the step of the name lookup that found its target, or a framework, route, message or command match ([provenance-and-resolution](Spec-graph-model-provenance-and-resolution)).
+
+**Fixture** (pytest):
+A pytest function marked as a fixture, whose return value is given to the tests that name it ([pytest-fixtures](Spec-code-indexing-pytest-fixtures)). Not a **test fixture**.
+
+**Test fixture** (Acme):
+The Acme Shop workspace used by the tests: a `Graph` value, `fixtures::acme()`, and the workspace as files under `tests/fixtures/acme/` ([ground-rules](Spec-ground-rules)). Not a pytest **fixture**.
+
+**Payload**:
+The class carried on a topic or queue, found from what producers send ([analysis-records](Spec-graph-model-analysis-records)).
+
+**Mount**:
+A router or app attached to an app or another router, with an optional prefix, as `include_router` does. The edge is `Mounts` ([fastapi-routes](Spec-code-indexing-fastapi-routes)).
+
+**Qualified name**:
+A node's dotted name from its module or scope, such as `shared_api.models.Invoice` ([names-and-paths](Spec-graph-model-names-and-paths)).
+
+**Ordinal**:
+How many earlier nodes of the same file share a node's scope, path, kind and qualified name. It keeps ids apart ([node-identity](Spec-graph-model-node-identity)).
+
+**Content hash**:
+The BLAKE3 hash of a file's bytes, 64 lowercase hex characters. It decides whether a file has changed ([content-hash](Spec-graph-model-content-hash)).
+
+**Racy file**:
+A file whose recorded modification time is less than two seconds older than its own file record's index time, so its size and time cannot prove it unchanged and it is hashed ([incremental-indexing](Spec-code-indexing-incremental-indexing)).
+
+**Re-export**:
+A name that a package's `__init__.py` imports from another module so that it can be imported from the package. Lookup follows it to the definition ([re-exports](Spec-code-indexing-re-exports)).
+
+**Location order**:
+The one order of nodes in every answer: scope, path, line and column, kind, qualified name, then id ([query-results](Spec-queries-query-results)).
+
+**Entry file**:
+The file a binary starts from. Its `File` node ends an `EntryPoint` edge and belongs to the workspace layer ([workspace-layer](Spec-storage-workspace-layer)).
+
+**Shape**:
+What stage 1 can tell about a value from the syntax alone, such as a string literal, a name or a call ([flow-facts](Spec-code-indexing-flow-facts)).
+
+**Flow round**:
+One pass of stage 2b that carries types and text one call deeper. `analysis.flow_rounds` limits them ([flow-types](Spec-code-indexing-flow-types)).

@@ -50,7 +50,6 @@ Start with the product vision. Every other page follows from it.
 | [Graph model](graph-model) | Why does the graph look the way it does? |
 | [Domain model](domain-model) | Which types and rules are implemented and validated against? |
 | [Storage model](storage-model) | How is the graph kept in SQLite? |
-| [Implementation plan](Plan-00-overview) | Who builds what, in which order, and what can be built at once? |
 | [Decision records](https://github.com/Revanthshalon/semantic-workbench/tree/develop/docs/adrs) | Which decisions were made, and why? |
 | [Glossary](GLOSSARY) | What does each term mean? |
 
@@ -86,7 +85,7 @@ The code is Rust, edition 2024, and needs Rust 1.100 or later. The binary is cal
 
 ## Contributing
 
-The work is cut into slices that can be built side by side, each one pull request. Pick one from the [slice table](Plan-00-overview#the-slices) whose needs are already merged.
+The work is cut into modules, each with a spec in [docs/spec/](https://github.com/Revanthshalon/semantic-workbench/tree/develop/docs/spec). Pick a module spec from the [capability map](Spec-capability-map) whose dependencies are already built, and send each change as its own pull request.
 
 Before every commit:
 

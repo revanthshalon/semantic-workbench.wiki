@@ -55,6 +55,7 @@
 - [Feature: Installation](Spec-command-line-installation)
 - [Feature: JSON output](Spec-command-line-json-output)
 - [Feature: Manage output](Spec-command-line-manage-output)
+- [Feature: Manual subcommand](Spec-command-line-manual-subcommand)
 - [Feature: Read output](Spec-command-line-read-output)
 - [Feature: Wiring](Spec-command-line-wiring)
 - [Module: Configuration: R1](Spec-configuration)
@@ -145,7 +146,6 @@
 - [Module: UTCP manual: R1](Spec-utcp-manual)
 - [Feature: Argument safety](Spec-utcp-manual-argument-safety)
 - [Feature: Graph tools](Spec-utcp-manual-graph-tools)
-- [Feature: Manual command](Spec-utcp-manual-manual-command)
 - [Feature: Manual document](Spec-utcp-manual-manual-document)
 - [Feature: Modes](Spec-utcp-manual-modes)
 - [Module: Workspace indexing: R1](Spec-workspace-indexing)
@@ -192,15 +192,4 @@
 - [Skills reach AI tools through links in the workspace root](ADR-0023-skills-reach-ai-tools-through-links-in-the-workspace-root)
 - [Claude Code and GitHub Copilot reach the graph through the command line, guided by the `workbench` skill](ADR-0024-claude-code-and-copilot-use-the-command-line-guided-by-a-skill)
 - [Hosts in code are resolved through shared networks](ADR-0025-hosts-in-code-are-resolved-through-shared-networks)
-
-**Implementation plan**
-
-- [Implementation Plan: Overview](Plan-00-overview)
-- [Step 1: Domain Types Implementation Plan](Plan-step-1-domain-types)
-- [Step 2: Configuration Implementation Plan](Plan-step-2-configuration)
-- [Step 4: Workspace Indexing Implementation Plan](Plan-step-4-workspace-indexing)
-- [Step 5: Python Parsing Implementation Plan](Plan-step-5-python-parsing)
-- [Step 6: Queries Implementation Plan](Plan-step-6-queries)
-- [Step 7: Command Line Implementation Plan](Plan-step-7-command-line)
-- [Step 8: UTCP Manual Implementation Plan](Plan-step-8-utcp-manual)
 

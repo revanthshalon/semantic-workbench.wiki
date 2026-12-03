@@ -14,7 +14,6 @@ Every other page follows from this one.
 | [Storage model](storage-model) | How is the graph kept in SQLite? |
 | [The UTCP manual](utcp-manual) | What does `workbench manual` print, and how are tool arguments kept safe? (draft) |
 | [Modes, contexts and skills](modes) | What are the modes of the UTCP manual, and what else does `init` write? |
-| [Implementation plan](Plan-00-overview) | Who builds what, in which order, and what can be built at once? |
 | [Decision records](https://github.com/Revanthshalon/semantic-workbench/tree/develop/docs/adrs) | Which decisions were made, and why? |
 | [Competitive analysis](competitive-analysis) | How does it compare with codegraph and graphify? |
 | [Glossary](GLOSSARY) | What does each term mean? |

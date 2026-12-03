@@ -1,9 +1,9 @@
-# Feature: Manual command
+# Feature: Manual subcommand
 
 Status: draft
-Module: [`utcp-manual`](Spec-utcp-manual)
-Capabilities: `M1`, `M3`
-Depends on: [manual-document](Spec-utcp-manual-manual-document), [graph-tools](Spec-utcp-manual-graph-tools), [modes](Spec-utcp-manual-modes), [command-line/wiring](Spec-command-line-wiring)
+Module: [`command-line`](Spec-command-line)
+Capabilities: `M1` (the `manual` command; `M3` is covered for this command by the tests below)
+Depends on: [command-tree](Spec-command-line-command-tree), [wiring](Spec-command-line-wiring). Other modules: [utcp-manual/manual-document](Spec-utcp-manual-manual-document), [utcp-manual/graph-tools](Spec-utcp-manual-graph-tools), [utcp-manual/modes](Spec-utcp-manual-modes), [configuration/workspace-location](Spec-configuration-workspace-location)
 
 ## Objective
 
@@ -48,10 +48,11 @@ or reads a file written with `workbench manual --workspace ~/acme/workspace > ~/
 
 | Id | Rule | Enforced |
 |---|---|---|
+| UM21 | Every tool of the manual is a subcommand of `Cli` with the flags its command holds. Each command, filled with values its schema allows, and split as `sh` would, parses with `Cli::try_parse_from` as the matching query command of [command-tree](Spec-command-line-command-tree). It is moved here from [utcp-manual/graph-tools](Spec-utcp-manual-graph-tools), which owns the command table; the table does not depend on `Cli`, and this feature does | Command |
 | UM23 | `manual` checks in this order: the mode name ([UM7](Spec-utcp-manual-modes)), then whether the mode is available ([UM9](Spec-utcp-manual-modes)), then the workspace. A refused mode is reported even when no workspace can be found | Command |
 | UM24 | `manual` makes the workspace path absolute, then prints `print_manual(tool_specs(mode), workspace)` to standard output. A relative `--workspace` gives an absolute path in every command | Command |
 | UM25 | `manual` never opens the store. It succeeds on a workspace that was never indexed, and on a store it could not read | Command |
-| UM26 | A tool's command, run, prints the same JSON as the query command it names with `--json`: the manual adds no second implementation. A failure inside `manual` (`ManualError`) exits `1` with its message on standard error and nothing on standard output | Command |
+| UM26 | A tool's command, run, prints the same JSON as the query command it names with `--json`: the manual adds no second implementation. So its output is encoded as [json-output](Spec-command-line-json-output#how-each-type-is-written) says: snake-case enum names, 16-hex ids, `/`-separated paths. A failure inside `manual` (`ManualError`) exits `1` with its message on standard error and nothing on standard output | Command |
 
 ## Behaviour
 
@@ -75,19 +76,21 @@ or reads a file written with `workbench manual --workspace ~/acme/workspace > ~/
 
 | Condition | Error or code | Exit code |
 |---|---|---|
-| A name that is not a mode | `UnknownMode` ([modes](Spec-utcp-manual-modes)) | `2` |
-| `operational-support` or `testing-support` | A message that the mode is not available yet ([modes](Spec-utcp-manual-modes)) | `1` |
+| A name that is not a mode | `UnknownMode`, `unknown mode "<name>": use "developer-support", "operational-support" or "testing-support"` ([modes](Spec-utcp-manual-modes)) | `2` |
+| `operational-support` or `testing-support` | `mode "<mode>" is not available yet: use "developer-support"` ([modes](Spec-utcp-manual-modes)) | `1` |
 | No workspace found | `LocateError` ([configuration/workspace-location](Spec-configuration-workspace-location)) | `1` |
-| The workspace path holds `"`, `$`, a backtick, `\`, a newline or a NUL | `ManualError::UnsafeWorkspace` | `1` |
-| A tool fails a safety check | `ManualError::UnsafeTool` | `1` |
+| The workspace path holds `"`, `$`, a backtick, `\`, a newline or a NUL | `ManualError::UnsafeWorkspace`, `unsafe workspace path: "<path>" holds the character '<character>'` | `1` |
+| A tool fails a safety check | `ManualError::UnsafeTool`, `unsafe tool "<tool>": <safety error>` ([argument-safety](Spec-utcp-manual-argument-safety)) | `1` |
 
 ## Success criteria
 
 | Test | Level | Asserts |
 |---|---|---|
+| `every_call_template_parses_as_a_command` | Unit | For each of the twelve tools, the command filled with each argument's default, or a sample value its pattern allows, plus ` --json --workspace "/home/you/acme/workspace"`, split as `sh` would, parses with `Cli::try_parse_from` into the matching query command, and the subcommand is one of `explore`, `node`, `query`, `callers`, `callees`, `impact`, `neighbors`, `files`, `deps`, `status` (UM21) |
+| `required_arguments_match_the_command` | Unit | In each command, every required positional of its query command is filled by a placeholder, and no two placeholders fill the same argument or flag (UM21) |
 | `manual_lists_twelve_tools` | Binary | `workbench manual` on the fixture: the `tools` names are the twelve of [UM10](Spec-utcp-manual-modes), in order (UM24) |
 | `relative_workspace_flag_is_made_absolute` | Binary | Run from the fixture's parent with `--workspace` and the folder's relative name, every command holds the absolute path (UM24) |
-| `reserved_mode_is_refused_before_the_workspace_is_found` | Binary | `manual --mode testing-support` in an empty temporary folder exits `1`, standard error holds "not available yet" and not `--workspace` (UM23) |
+| `reserved_mode_is_refused_before_the_workspace_is_found` | Binary | `manual --mode testing-support` in an empty temporary folder exits `1`, standard error is `mode "testing-support" is not available yet: use "developer-support"` and does not hold `--workspace` (UM23) |
 | `manual_works_before_the_first_index` | Binary | On a fixture copy never indexed: `manual` exits `0`; the `status` template exits `0` and reports not indexed; the `impact` template exits `1` and its output holds `workbench index` (UM25) |
 | `manual_does_not_open_the_store` | Binary | With `graph.db` replaced by bytes that are not SQLite, `manual` exits `0` and prints the manual (UM25) |
 | `every_listed_command_runs_on_the_indexed_fixture` | Binary | On the indexed fixture, each of the twelve commands, filled with sample values, run by `sh`: exit `0`, and standard output parses as JSON with `result` and `freshness` (UM26) |
@@ -97,6 +100,7 @@ or reads a file written with `workbench manual --workspace ~/acme/workspace > ~/
 | `unsafe_workspace_path_exits_1` | Binary | A fixture copy in a folder whose name holds `$`: `manual` exits `1`, standard output is empty, standard error is not (UM26) |
 | [`manual_prints_one_json_document`](Spec-ground-rules-output-streams) | Binary | Owned by `ground-rules`; covers the output of this command |
 | [`no_workspace_exits_1_and_names_the_flag`](Spec-configuration-workspace-location) | Binary | Owned by `configuration`; covers `manual` with no workspace |
+| `unsafe_workspace_text_on_standard_error` | Binary | A workspace at `/home/you/a$b`: `manual` exits `1`, standard output is empty, and standard error is `unsafe workspace path: "/home/you/a$b" holds the character '$'` (UM26) |
 
 ## Out of scope (deferred)
 
@@ -109,8 +113,7 @@ or reads a file written with `workbench manual --workspace ~/acme/workspace > ~/
 | Question | Blocks |
 |---|---|
 | Does `manual` load and check the configuration, or only locate the workspace? An invalid `config.yml` would exit `1` in the first case and still print a manual in the second | UM24 |
-| The message text of `ManualError::UnsafeWorkspace` and `ManualError::UnsafeTool` on standard error | UM26 |
 | Which load path the usage guide shows first: the `text` call template over a file, or the `cli` call template that runs `manual`. The `text` path is not checked against a client (TO_REFINE) | Interface (loading) |
 | Confirm with a real client that standard error reaches the result of a failed call, as the UTCP pages say (TO_REFINE) | UM26 |
 | Should `status` say that a manual was written by an older version of `workbench`? Not decided | Nothing in Release 1 |
-| Does `manual` accept `--json`? Its output is always JSON; the command tree decides | [command-line/command-tree](Spec-command-line-command-tree) |
+| Does `manual` accept `--json`? Its output is always JSON; the command tree decides | [command-tree](Spec-command-line-command-tree) |

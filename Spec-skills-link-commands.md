@@ -68,7 +68,7 @@ writes the eight files of `init`, then makes the four links of [skill-links](Spe
 | No workspace found (`skills link`) | The error of [workspace-location](Spec-configuration-workspace-location) | `1` |
 | A `--platform` value other than `claude` or `copilot` | A command-line error from [command-tree](Spec-command-line-command-tree), naming the value | `2` |
 | `init` fails (`init --enable-shared-skills`) | `init`'s error, such as `InitError::AlreadyInitialised` ([init-files](Spec-configuration-init-files)) | `1` |
-| Linking fails | `SkillsError::Io`, naming the path ([skill-links](Spec-skills-skill-links#errors)) | `1` |
+| Linking fails | `SkillsError::Io`, `cannot link "<path>": <reason>` ([skill-links](Spec-skills-skill-links#errors)) | `1` |
 
 ## Success criteria
 
