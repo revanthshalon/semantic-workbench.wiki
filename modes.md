@@ -26,7 +26,7 @@ Related pages: [usage guide](usage-guide), [configuration guide](configuration-g
 
 Commit everything but `graph.db`, and any context file that holds a password. `init` never overwrites a file that is already there, so a team's edits to a skill or a context are safe.
 
-Samples of both kinds of file are in [`templates/ops/`](https://github.com/Revanthshalon/semantic-workbench/tree/develop/templates/ops).
+Samples of both kinds of file are in [`templates/ops/`](https://github.com/revanthshalon/semantic-workbench/tree/develop/templates/ops).
 
 ## Modes
 
@@ -83,7 +83,7 @@ contexts:
 
 ## A context file
 
-A context file says which release is deployed there and how to reach it. The complete sample is [`templates/ops/contexts/staging.yml`](https://github.com/Revanthshalon/semantic-workbench/blob/develop/templates/ops/contexts/staging.yml).
+A context file says which release is deployed there and how to reach it. The complete sample is [`templates/ops/contexts/staging.yml`](https://github.com/revanthshalon/semantic-workbench/blob/develop/templates/ops/contexts/staging.yml).
 
 ### How a context is reached
 

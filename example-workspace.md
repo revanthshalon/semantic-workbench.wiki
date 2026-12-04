@@ -2,7 +2,7 @@
 
 A worked example of one workspace made of several separately cloned repositories. It shows what the indexer can read on its own, what the configuration has to add, how networks and links fit together, and what the finished graph holds once the code is read.
 
-This describes the designed behaviour. The indexer is not built yet. In the first release only the Python projects have their source code read; `web-app` still appears as a project with its binary, the binary's entry file and its link. Terms are defined in [GLOSSARY.md](GLOSSARY). Every configuration field is explained in the [configuration guide](configuration-guide) and shown in [`templates/config.yml`](https://github.com/Revanthshalon/semantic-workbench/blob/develop/templates/config.yml). The types the graph is made of are in [domain-model.md](domain-model), and how the code is read is in [python-parsing.md](python-parsing).
+This describes the designed behaviour. The indexer is not built yet. In the first release only the Python projects have their source code read; `web-app` still appears as a project with its binary, the binary's entry file and its link. Terms are defined in [GLOSSARY.md](GLOSSARY). Every configuration field is explained in the [configuration guide](configuration-guide) and shown in [`templates/config.yml`](https://github.com/revanthshalon/semantic-workbench/blob/develop/templates/config.yml). The types the graph is made of are in [domain-model.md](domain-model), and how the code is read is in [python-parsing.md](python-parsing).
 
 Acme Shop is also the test fixture: `fixtures::acme_workspace_layer()` and `fixtures::acme()` build exactly the graph described here (see [Validating an implementation](domain-model#validating-an-implementation)).
 
@@ -642,7 +642,7 @@ What stage 2 stores beside the edges, for this workspace.
 
 Reach is recorded per node, so a function can be reached by more roots than its file. Billing's handler `get_invoice` is also reached by ledger's `api`, through the `Requests` edge of `fetch_invoice`, without that binary reaching the file `routes/invoices.py`. The package files `__init__.py` are reached along with the modules below them.
 
-The [complete graph](https://github.com/Revanthshalon/semantic-workbench/blob/develop/examples/acme-shop/README.md) lists every reach record, with the rest of the graph.
+The [complete graph](https://github.com/revanthshalon/semantic-workbench/blob/develop/examples/acme-shop/README.md) lists every reach record, with the rest of the graph.
 
 **Messages and payloads (2f).** Both sides carry `Invoice`. The sender builds the message with `invoice.model_dump_json()`, and the handler reads it with `Invoice.model_validate_json(...)`.
 

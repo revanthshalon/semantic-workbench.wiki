@@ -47,7 +47,7 @@ Consolidates: *the docs pages and ADRs whose decisions this module's specs now h
 
 | Feature | Covers | Rules | Depends on |
 |---|---|---|---|
-| [*feature-id*](https://github.com/Revanthshalon/semantic-workbench/blob/develop/docs/spec/*feature-id*.md) | *One line* | *Rule ids it owns* | *Feature ids, or `none`* |
+| [*feature-id*](https://github.com/revanthshalon/semantic-workbench/blob/develop/docs/spec/*feature-id*.md) | *One line* | *Rule ids it owns* | *Feature ids, or `none`* |
 
 ## Shared decisions
 
@@ -72,7 +72,7 @@ Consolidates: *the docs pages and ADRs whose decisions this module's specs now h
 # Feature: *Feature name*
 
 Status: *draft | approved | implemented*
-Module: [`*module-id*`](https://github.com/Revanthshalon/semantic-workbench/blob/develop/docs/spec/README.md)
+Module: [`*module-id*`](https://github.com/revanthshalon/semantic-workbench/blob/develop/docs/spec/README.md)
 Capabilities: *ids from the product capability map*
 Depends on: *feature ids, each linked, or `none`*
 

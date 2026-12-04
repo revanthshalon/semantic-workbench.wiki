@@ -4,7 +4,7 @@ Status: draft
 Module id: `storage`
 Capabilities: `S1` to `S3` (`S4` is deferred to Later)
 Depends on: `graph-model`
-Consolidates: [storage-model.md](storage-model), [capability map §S](capability-map#s-storage), the "Storing the model" section of [domain-model.md](domain-model#storing-the-model), [`examples/acme-shop/SCHEMA.md`](https://github.com/Revanthshalon/semantic-workbench/blob/develop/examples/acme-shop/SCHEMA.md) (storage names), ADRs [0006](ADR-0006-one-nodes-table-one-edges-table-typed-columns), [0007](ADR-0007-walks-run-above-the-store-port), [0008](ADR-0008-no-migrations-the-store-is-rebuilt), and the parts of [python-parsing.md](python-parsing) and ADR [0005](ADR-0005-source-is-read-from-files-not-stored) that say what is stored
+Consolidates: [storage-model.md](storage-model), [capability map §S](capability-map#s-storage), the "Storing the model" section of [domain-model.md](domain-model#storing-the-model), [`examples/acme-shop/SCHEMA.md`](https://github.com/revanthshalon/semantic-workbench/blob/develop/examples/acme-shop/SCHEMA.md) (storage names), ADRs [0006](ADR-0006-one-nodes-table-one-edges-table-typed-columns), [0007](ADR-0007-walks-run-above-the-store-port), [0008](ADR-0008-no-migrations-the-store-is-rebuilt), and the parts of [python-parsing.md](python-parsing) and ADR [0005](ADR-0005-source-is-read-from-files-not-stored) that say what is stored
 
 ## Objective
 
@@ -119,7 +119,7 @@ Every read of a row builds its value through the domain's constructors and `rest
 /// Reads a `framework` column back into a `Framework`. `app` is read only into `Fastapi`.
 fn framework(name: &str, app: Option<&str>) -> Result<Framework, StoreError> {
     match (name, app) {
-        ("none", None) => Ok(Framework::NoFramework),
+        ("vanilla", None) => Ok(Framework::Vanilla),
         ("fastapi", app) => Ok(Framework::Fastapi { app: app.map(QualifiedName::parse).transpose()? }),
         ("angular", None) => Ok(Framework::Angular),
         (other, _) => Err(StoreError::Row { table: "nodes", message: format!("framework {other}") }),

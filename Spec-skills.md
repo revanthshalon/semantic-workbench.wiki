@@ -4,7 +4,7 @@ Status: draft
 Module id: `skills`
 Capabilities: `K1` to `K3` (`K4` is deferred to Release 2)
 Depends on: `configuration`
-Consolidates: [capability map §K](capability-map#k-skills), [modes.md](modes#skills) (Skills), ADRs [0023](ADR-0023-skills-reach-ai-tools-through-links-in-the-workspace-root) and [0024](ADR-0024-claude-code-and-copilot-use-the-command-line-guided-by-a-skill), the parts of [ADR 0022](ADR-0022-ai-tools-reach-the-graph-through-utcp) and [usage-guide.md](usage-guide#connecting-an-ai-tool) that touch skills, [`templates/skills/workbench/SKILL.md`](https://github.com/Revanthshalon/semantic-workbench/blob/develop/templates/skills/workbench/SKILL.md), [`templates/skills/python/SKILL.md`](https://github.com/Revanthshalon/semantic-workbench/blob/develop/templates/skills/python/SKILL.md)
+Consolidates: [capability map §K](capability-map#k-skills), [modes.md](modes#skills) (Skills), ADRs [0023](ADR-0023-skills-reach-ai-tools-through-links-in-the-workspace-root) and [0024](ADR-0024-claude-code-and-copilot-use-the-command-line-guided-by-a-skill), the parts of [ADR 0022](ADR-0022-ai-tools-reach-the-graph-through-utcp) and [usage-guide.md](usage-guide#connecting-an-ai-tool) that touch skills, [`templates/skills/workbench/SKILL.md`](https://github.com/revanthshalon/semantic-workbench/blob/develop/templates/skills/workbench/SKILL.md), [`templates/skills/python/SKILL.md`](https://github.com/revanthshalon/semantic-workbench/blob/develop/templates/skills/python/SKILL.md)
 
 ## Objective
 

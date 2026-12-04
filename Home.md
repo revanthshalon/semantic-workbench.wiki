@@ -50,10 +50,10 @@ Start with the product vision. Every other page follows from it.
 | [Graph model](graph-model) | Why does the graph look the way it does? |
 | [Domain model](domain-model) | Which types and rules are implemented and validated against? |
 | [Storage model](storage-model) | How is the graph kept in SQLite? |
-| [Decision records](https://github.com/Revanthshalon/semantic-workbench/tree/develop/docs/adrs) | Which decisions were made, and why? |
+| [Decision records](https://github.com/revanthshalon/semantic-workbench/tree/develop/docs/adrs) | Which decisions were made, and why? |
 | [Glossary](GLOSSARY) | What does each term mean? |
 
-Samples of every file a workspace holds are in [`templates/`](https://github.com/Revanthshalon/semantic-workbench/tree/develop/templates).
+Samples of every file a workspace holds are in [`templates/`](https://github.com/revanthshalon/semantic-workbench/tree/develop/templates).
 
 ## What is planned
 
@@ -85,7 +85,7 @@ The code is Rust, edition 2024, and needs Rust 1.100 or later. The binary is cal
 
 ## Contributing
 
-The work is cut into modules, each with a spec in [docs/spec/](https://github.com/Revanthshalon/semantic-workbench/tree/develop/docs/spec). Pick a module spec from the [capability map](Spec-capability-map) whose dependencies are already built, and send each change as its own pull request.
+The work is cut into modules, each with a spec in [docs/spec/](https://github.com/revanthshalon/semantic-workbench/tree/develop/docs/spec). Pick a module spec from the [capability map](Spec-capability-map) whose dependencies are already built, and send each change as its own pull request.
 
 Before every commit:
 
@@ -97,4 +97,4 @@ cargo test --workspace --all-features --locked
 
 CI runs the same three checks, a dependency audit and a coverage report. A few rules are stricter than usual and are enforced by the lints in `Cargo.toml`: no `unwrap`, no `panic`, no `unsafe`, no `todo!()`, and a doc comment on every public item.
 
-A change that settles something hard to reverse gets a record in [`docs/adrs/`](https://github.com/Revanthshalon/semantic-workbench/tree/develop/docs/adrs).
+A change that settles something hard to reverse gets a record in [`docs/adrs/`](https://github.com/revanthshalon/semantic-workbench/tree/develop/docs/adrs).

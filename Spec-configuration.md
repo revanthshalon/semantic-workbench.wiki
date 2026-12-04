@@ -4,7 +4,7 @@ Status: draft
 Module id: `configuration`
 Capabilities: `C1` to `C10`, `C14`, `C15` (`C11` and `C12` are deferred to Later, `C13` to Release 3)
 Depends on: `graph-model`
-Consolidates: [configuration-guide.md](configuration-guide), [capability map §C](capability-map#c-configuration), [`templates/config.yml`](https://github.com/Revanthshalon/semantic-workbench/blob/develop/templates/config.yml), [`templates/ops/`](https://github.com/Revanthshalon/semantic-workbench/tree/develop/templates/ops), the Acme Shop configuration in [example-workspace.md](example-workspace#the-configuration), [usage-guide.md](usage-guide) ("How a command finds the workspace", "`workbench init`", "`workbench check`"), [modes.md](modes#what-init-creates) ("What `init` creates"), and the parts of ADRs [0004](ADR-0004-runtime-links-are-declared-by-hand) and [0023](ADR-0023-skills-reach-ai-tools-through-links-in-the-workspace-root) that touch the configuration or `init`
+Consolidates: [configuration-guide.md](configuration-guide), [capability map §C](capability-map#c-configuration), [`templates/config.yml`](https://github.com/revanthshalon/semantic-workbench/blob/develop/templates/config.yml), [`templates/ops/`](https://github.com/revanthshalon/semantic-workbench/tree/develop/templates/ops), the Acme Shop configuration in [example-workspace.md](example-workspace#the-configuration), [usage-guide.md](usage-guide) ("How a command finds the workspace", "`workbench init`", "`workbench check`"), [modes.md](modes#what-init-creates) ("What `init` creates"), and the parts of ADRs [0004](ADR-0004-runtime-links-are-declared-by-hand) and [0023](ADR-0023-skills-reach-ai-tools-through-links-in-the-workspace-root) that touch the configuration or `init`
 
 ## Objective
 
@@ -106,7 +106,7 @@ A project may sit outside the workspace root, such as `../billing-api`. Prefer r
 |---|---|
 | Runtime links | Declared by hand in Release 1 (ADR 0004). A wrong edge costs more than a missing one, because an AI tool acts on it |
 | Binaries | Always written by hand, never detected |
-| A binary's framework | Set on a binary, never on a project. Absent means "read from the files", which `workspace-indexing` decides. `none` means "decided: no framework" |
+| A binary's framework | Set on a binary, never on a project. Absent means "read from the files", which `workspace-indexing` decides. `vanilla` means "decided: no framework" |
 | Which rules `check` runs | `CF1` to `CF13` and `CF20` to `CF25`, which need only the configuration. The rules that need other files run at the start of `index` |
 | `init` once only | `init` refuses a workspace that already has a configuration (ADR 0023). Linking skills later is `workbench skills link`, owned by [`skills`](Spec-skills-link-commands) |
 | What `init` writes besides the configuration | `init` writes all eight files, skills and ops included ([init-files](Spec-configuration-init-files)). The text of the skills belongs to [`skills`](Spec-skills-skill-files); the `.gitignore` line belongs to [graph-file-ignored](Spec-ground-rules-graph-file-ignored) |
